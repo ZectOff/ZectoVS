@@ -1,0 +1,170 @@
+[gd_scene load_steps=4 format=3 uid="uid://crunhud0001"]
+
+[ext_resource type="Script" path="res://scripts/ui/run_hud.gd" id="1_hud"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui_heart.png" id="2_heart"]
+[ext_resource type="PackedScene" path="res://scenes/ui/xp_bar_widget.tscn" id="3_xp"]
+
+[node name="RunHUD" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_hud")
+
+[node name="TopLeft" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 52.0
+offset_right = 480.0
+offset_bottom = 300.0
+theme_override_constants/separation = 10
+
+[node name="BarsRow" type="HBoxContainer" parent="TopLeft"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="HpBlock" type="HBoxContainer" parent="TopLeft/BarsRow"]
+custom_minimum_size = Vector2(200, 30)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Heart" type="TextureRect" parent="TopLeft/BarsRow/HpBlock"]
+custom_minimum_size = Vector2(30, 27)
+layout_mode = 2
+texture_filter = 2
+texture = ExtResource("2_heart")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HpFrame" type="PanelContainer" parent="TopLeft/BarsRow/HpBlock"]
+custom_minimum_size = Vector2(130, 24)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="TopLeft/BarsRow/HpBlock/HpFrame"]
+layout_mode = 2
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 3
+theme_override_constants/margin_bottom = 3
+
+[node name="Track" type="Control" parent="TopLeft/BarsRow/HpBlock/HpFrame/Margin"]
+custom_minimum_size = Vector2(120, 14)
+layout_mode = 2
+
+[node name="HpBg" type="ColorRect" parent="TopLeft/BarsRow/HpBlock/HpFrame/Margin/Track"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.15, 0.15, 0.22, 1)
+
+[node name="HpFill" type="ColorRect" parent="TopLeft/BarsRow/HpBlock/HpFrame/Margin/Track"]
+layout_mode = 0
+offset_right = 120.0
+offset_bottom = 14.0
+color = Color(0.25, 0.88, 0.38, 1)
+
+[node name="HpValue" type="Label" parent="TopLeft/BarsRow/HpBlock"]
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.9, 0.95, 1, 1)
+text = "100/100"
+
+[node name="XpBarWidget" parent="TopLeft/BarsRow" instance=ExtResource("3_xp")]
+layout_mode = 2
+
+[node name="StatsPanel" type="PanelContainer" parent="TopLeft"]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="TopLeft/StatsPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="TopLeft/StatsPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HeaderRow" type="HBoxContainer" parent="TopLeft/StatsPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="KillLabel" type="Label" parent="TopLeft/StatsPanel/Margin/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "Убийств: 0"
+vertical_alignment = 1
+
+[node name="TierBadge" type="PanelContainer" parent="TopLeft/StatsPanel/Margin/VBox/HeaderRow"]
+layout_mode = 2
+
+[node name="TierLabel" type="Label" parent="TopLeft/StatsPanel/Margin/VBox/HeaderRow/TierBadge"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 0.88, 0.45, 1)
+text = "Сложность: I"
+
+[node name="PlayerStats" type="VBoxContainer" parent="TopLeft/StatsPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="DamageLabel" type="Label" parent="TopLeft/StatsPanel/Margin/VBox/PlayerStats"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.78, 0.82, 0.92, 1)
+text = "Урон снарядов: 5"
+
+[node name="SpeedLabel" type="Label" parent="TopLeft/StatsPanel/Margin/VBox/PlayerStats"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.78, 0.82, 0.92, 1)
+text = "Скорость бега: 320"
+
+[node name="PickupLabel" type="Label" parent="TopLeft/StatsPanel/Margin/VBox/PlayerStats"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.78, 0.82, 0.92, 1)
+text = "Радиус подбора: 140"
+
+[node name="FireRateLabel" type="Label" parent="TopLeft/StatsPanel/Margin/VBox/PlayerStats"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.78, 0.82, 0.92, 1)
+text = "Скорострельность: 1.8/с"
+
+[node name="ProjectilesLabel" type="Label" parent="TopLeft/StatsPanel/Margin/VBox/PlayerStats"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.78, 0.82, 0.92, 1)
+text = "Снарядов: 1"
+
+[node name="RicochetLabel" type="Label" parent="TopLeft/StatsPanel/Margin/VBox/PlayerStats"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.92, 0.78, 0.55, 1)
+text = "Рикошет: 0%"
+visible = false
+
+[node name="PauseHint" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -236.0
+offset_top = 52.0
+offset_right = -56.0
+offset_bottom = 76.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.6, 0.62, 0.72, 1)
+text = "ESC — пауза"
+horizontal_alignment = 2

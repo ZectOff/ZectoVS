@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PerkData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/perk_data.gd" id="1_perk_script"]
+
+[resource]
+script = ExtResource("1_perk_script")
+id = "vitality"
+display_name = "Vitality"
+description = "Increases maximum health."
+perk_type = 0
+max_rank = 5
+stat_key = "max_hp"
+value_per_rank = 10.0

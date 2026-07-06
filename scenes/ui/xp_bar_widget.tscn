@@ -1,0 +1,65 @@
+[gd_scene load_steps=3 format=3 uid="uid://cxpbarw0001"]
+
+[ext_resource type="Script" path="res://scripts/ui/xp_bar_widget.gd" id="1_xp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui_star.png" id="2_star"]
+
+[node name="XpBarWidget" type="Control"]
+custom_minimum_size = Vector2(200, 30)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_xp")
+
+[node name="HBox" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Star" type="TextureRect" parent="HBox"]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+texture_filter = 2
+texture = ExtResource("2_star")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BarFrame" type="PanelContainer" parent="HBox"]
+custom_minimum_size = Vector2(120, 24)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="HBox/BarFrame"]
+layout_mode = 2
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 3
+theme_override_constants/margin_bottom = 3
+
+[node name="Track" type="Control" parent="HBox/BarFrame/Margin"]
+custom_minimum_size = Vector2(108, 14)
+layout_mode = 2
+
+[node name="Background" type="ColorRect" parent="HBox/BarFrame/Margin/Track"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.12, 0.16, 0.22, 1)
+
+[node name="Fill" type="ColorRect" parent="HBox/BarFrame/Margin/Track"]
+layout_mode = 0
+offset_right = 108.0
+offset_bottom = 14.0
+color = Color(0.2, 0.85, 0.9, 1)
+
+[node name="LevelLabel" type="Label" parent="HBox"]
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.9, 0.95, 1, 1)
+text = "LV 1"

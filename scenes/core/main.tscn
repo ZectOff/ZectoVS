@@ -1,0 +1,26 @@
+[gd_scene load_steps=8 format=3 uid="uid://bmainscene01"]
+
+[ext_resource type="Script" path="res://scripts/core/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/ui/app_chrome.tscn" id="2_chrome"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="3_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/level_up_menu.tscn" id="4_lvl"]
+[ext_resource type="PackedScene" path="res://scenes/ui/mythic_chest_menu.tscn" id="5_myth"]
+[ext_resource type="PackedScene" path="res://scenes/ui/game_over_menu.tscn" id="6_go"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_menu.tscn" id="7_set"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_main")
+
+[node name="SceneContainer" type="Node" parent="."]
+
+[node name="AppChrome" parent="." instance=ExtResource("2_chrome")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("3_pause")]
+
+[node name="LevelUpMenu" parent="." instance=ExtResource("4_lvl")]
+
+[node name="MythicChestMenu" parent="." instance=ExtResource("5_myth")]
+
+[node name="GameOverMenu" parent="." instance=ExtResource("6_go")]
+
+[node name="SettingsMenu" parent="." instance=ExtResource("7_set")]

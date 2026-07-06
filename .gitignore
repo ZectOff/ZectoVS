@@ -1,0 +1,26 @@
+# Godot
+.godot/
+*.translation
+export.cfg
+export_credentials.cfg
+
+# Imported assets
+*.import
+
+# Export builds
+build/
+dist/
+*.exe
+*.pck
+*.zip
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*~

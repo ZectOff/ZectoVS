@@ -1,0 +1,23 @@
+[gd_scene load_steps=6 format=3 uid="uid://cenemyvis01"]
+
+[ext_resource type="Script" path="res://scripts/visuals/enemy_visual.gd" id="1_vis"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy_common.png" id="2_body"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy_eyes.png" id="3_eyes"]
+[ext_resource type="Texture2D" path="res://assets/sprites/char_shadow.png" id="4_shadow"]
+
+[node name="CharacterVisual" type="Node2D"]
+script = ExtResource("1_vis")
+bob_amount = 1.5
+
+[node name="Shadow" type="Sprite2D" parent="."]
+position = Vector2(0, 14)
+scale = Vector2(1.15, 1.0)
+texture = ExtResource("4_shadow")
+
+[node name="Body" type="Sprite2D" parent="."]
+position = Vector2(0, 1)
+texture = ExtResource("2_body")
+
+[node name="Eyes" type="Sprite2D" parent="."]
+position = Vector2(0, 1)
+texture = ExtResource("3_eyes")

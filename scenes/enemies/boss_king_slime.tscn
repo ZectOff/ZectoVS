@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://cbosskingsl1"]
+
+[ext_resource type="Script" path="res://scripts/enemies/boss_king_slime.gd" id="1_boss"]
+[ext_resource type="Script" path="res://scripts/components/health_component.gd" id="2_health"]
+[ext_resource type="Script" path="res://scripts/ui/boss_hp_bar.gd" id="3_hpbar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/boss_slime_body.png" id="4_body"]
+[ext_resource type="Texture2D" path="res://assets/sprites/boss_slime_crown.png" id="5_crown"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_boss"]
+radius = 156.0
+
+[node name="BossKingSlime" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 3
+motion_mode = 1
+script = ExtResource("1_boss")
+
+[node name="Visual" type="Node2D" parent="."]
+scale = Vector2(12.4, 12.4)
+
+[node name="Body" type="Sprite2D" parent="Visual"]
+texture = ExtResource("4_body")
+
+[node name="Crown" type="Sprite2D" parent="Visual"]
+position = Vector2(0, -20)
+texture = ExtResource("5_crown")
+
+[node name="HpBar" type="Node2D" parent="."]
+script = ExtResource("3_hpbar")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 6)
+shape = SubResource("CircleShape2D_boss")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_health")
+max_hp = 1000

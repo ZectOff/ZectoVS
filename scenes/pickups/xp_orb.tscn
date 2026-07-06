@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://cxporb00001"]
+
+[ext_resource type="Script" path="res://scripts/pickups/xp_orb.gd" id="1_orb"]
+[ext_resource type="Texture2D" path="res://assets/sprites/xp_orb.png" id="2_tex"]
+
+[node name="XpOrb" type="Area2D"]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_orb")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_tex")

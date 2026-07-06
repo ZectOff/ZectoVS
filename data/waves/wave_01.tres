@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="WaveData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/wave_data.gd" id="1_wave_script"]
+[ext_resource type="Resource" path="res://data/enemies/shadow_slime.tres" id="2_slime"]
+
+[resource]
+script = ExtResource("1_wave_script")
+wave_number = 1
+duration_seconds = 60.0
+spawn_interval = 0.65
+enemies = Array[Resource]([ExtResource("2_slime")])

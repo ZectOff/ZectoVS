@@ -1,0 +1,54 @@
+[gd_scene load_steps=2 format=3 uid="uid://clvlupmenu1"]
+
+[ext_resource type="Script" path="res://scripts/ui/level_up_menu.gd" id="1_lvl"]
+
+[node name="LevelUpMenu" type="CanvasLayer"]
+layer = 30
+process_mode = 3
+script = ExtResource("1_lvl")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.05, 0.12, 0.72)
+
+[node name="Center" type="CenterContainer" parent="."]
+mouse_filter = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+visible = false
+custom_minimum_size = Vector2(720, 360)
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel"]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Title" type="Label" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Уровень 2 — выбери улучшение"
+horizontal_alignment = 1
+
+[node name="Cards" type="HBoxContainer" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="ConfirmButton" type="Button" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+disabled = true
+text = "Подтвердить"

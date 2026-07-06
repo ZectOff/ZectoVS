@@ -1,0 +1,36 @@
+[gd_scene load_steps=8 format=3 uid="uid://cplayer00001"]
+
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/components/health_component.gd" id="2_health"]
+[ext_resource type="PackedScene" path="res://scenes/visuals/player_visual.tscn" id="3_visual"]
+[ext_resource type="Script" path="res://scripts/weapons/weapon_controller.gd" id="4_weapon"]
+[ext_resource type="Resource" path="res://data/weapons/blood_bolt.tres" id="5_bolt"]
+[ext_resource type="Script" path="res://scripts/visuals/vision_ring.gd" id="6_vision"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
+size = Vector2(48, 52)
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_player")
+
+[node name="Visual" parent="." instance=ExtResource("3_visual")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_player")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_health")
+max_hp = 100
+
+[node name="WeaponController" type="Node2D" parent="."]
+script = ExtResource("4_weapon")
+weapon = ExtResource("5_bolt")
+attack_range = 700.0
+
+[node name="VisionRing" type="Node2D" parent="."]
+z_index = 4
+script = ExtResource("6_vision")

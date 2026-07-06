@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://cappchrome01"]
+
+[ext_resource type="Script" path="res://scripts/ui/app_chrome.gd" id="1_chrome"]
+
+[node name="AppChrome" type="CanvasLayer"]
+layer = 100
+process_mode = 3
+script = ExtResource("1_chrome")
+
+[node name="FpsLabel" type="Label" parent="."]
+visible = false
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -168.0
+offset_top = 22.0
+offset_right = -78.0
+offset_bottom = 50.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "60 FPS"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Margin" type="MarginContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -72.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = 60.0
+grow_horizontal = 0
+theme_override_constants/margin_right = 0
+
+[node name="CloseButton" type="Button" parent="Margin"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "✕"
+tooltip_text = "Закрыть игру"

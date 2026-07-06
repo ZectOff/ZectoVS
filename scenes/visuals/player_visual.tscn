@@ -1,0 +1,35 @@
+[gd_scene load_steps=4 format=3 uid="uid://cplayervis01"]
+
+
+
+[ext_resource type="Script" path="res://scripts/visuals/player_visual.gd" id="1_vis"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/char_shadow.png" id="2_shadow"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/heroine/heroine_idle.png" id="3_idle"]
+
+
+
+[node name="CharacterVisual" type="Node2D"]
+
+scale = Vector2(1.05, 1.05)
+
+script = ExtResource("1_vis")
+
+
+
+[node name="Shadow" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(0, 60)
+scale = Vector2(1.35, 1.0)
+texture_filter = 0
+texture = ExtResource("2_shadow")
+
+
+
+[node name="Body" type="Sprite2D" parent="."]
+
+position = Vector2(0, 2)
+
+texture = ExtResource("3_idle")
+

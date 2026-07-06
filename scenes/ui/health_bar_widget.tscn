@@ -1,0 +1,65 @@
+[gd_scene load_steps=3 format=3 uid="uid://chealthbar01"]
+
+[ext_resource type="Script" path="res://scripts/ui/health_bar_widget.gd" id="1_bar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui_heart.png" id="2_heart"]
+
+[node name="HealthBarWidget" type="Control"]
+custom_minimum_size = Vector2(170, 28)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_bar")
+
+[node name="HBox" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Heart" type="TextureRect" parent="HBox"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture_filter = 2
+texture = ExtResource("2_heart")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BarFrame" type="PanelContainer" parent="HBox"]
+custom_minimum_size = Vector2(128, 22)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="HBox/BarFrame"]
+layout_mode = 2
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 3
+theme_override_constants/margin_bottom = 3
+
+[node name="Track" type="Control" parent="HBox/BarFrame/Margin"]
+custom_minimum_size = Vector2(120, 14)
+layout_mode = 2
+
+[node name="Background" type="ColorRect" parent="HBox/BarFrame/Margin/Track"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.18, 0.18, 0.24, 1)
+
+[node name="Fill" type="ColorRect" parent="HBox/BarFrame/Margin/Track"]
+layout_mode = 0
+offset_right = 120.0
+offset_bottom = 14.0
+color = Color(0.28, 0.82, 0.38)
+
+[node name="HpLabel" type="Label" parent="HBox"]
+custom_minimum_size = Vector2(36, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "100"
+horizontal_alignment = 2

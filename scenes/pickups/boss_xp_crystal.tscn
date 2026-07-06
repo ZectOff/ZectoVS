@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cbossxpcryst"]
+
+[ext_resource type="Script" path="res://scripts/pickups/boss_xp_crystal.gd" id="1_crystal"]
+[ext_resource type="Texture2D" path="res://assets/sprites/boss_xp_crystal.png" id="2_tex"]
+
+[node name="BossXpCrystal" type="Area2D"]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_crystal")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(3.2, 3.2)
+texture = ExtResource("2_tex")

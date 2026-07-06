@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="1_enemy_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/placeholder_enemy.png" id="2_enemy_tex"]
+
+[resource]
+script = ExtResource("1_enemy_script")
+id = "shadow_slime"
+display_name = "Shadow Slime"
+description = "A weak creature drawn to living blood."
+max_hp = 10
+speed = 90.0
+damage = 5
+xp_reward = 1
+texture = ExtResource("2_enemy_tex")

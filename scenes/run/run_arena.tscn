@@ -1,0 +1,62 @@
+[gd_scene load_steps=11 format=3 uid="uid://crunarena001"]
+
+[ext_resource type="Script" path="res://scripts/run/run_arena.gd" id="1_run"]
+[ext_resource type="Script" path="res://scripts/systems/spawn_system.gd" id="2_spawn"]
+[ext_resource type="Script" path="res://scripts/systems/xp_system.gd" id="3_xp"]
+[ext_resource type="Script" path="res://scripts/systems/difficulty_system.gd" id="4_diff"]
+[ext_resource type="Script" path="res://scripts/player/player_input.gd" id="5_input"]
+[ext_resource type="Script" path="res://scripts/core/arena_bounds.gd" id="6_bounds"]
+[ext_resource type="PackedScene" path="res://scenes/ui/run_hud.tscn" id="7_hud"]
+[ext_resource type="Script" path="res://scripts/visuals/arena_ground.gd" id="8_ground"]
+[ext_resource type="Script" path="res://scripts/core/camera_follow.gd" id="9_cam"]
+[ext_resource type="PackedScene" path="res://scenes/visuals/vision_fog.tscn" id="10_fog"]
+
+[node name="RunArena" type="Node2D"]
+script = ExtResource("1_run")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+script = ExtResource("9_cam")
+
+[node name="ArenaGround" type="Node2D" parent="."]
+script = ExtResource("8_ground")
+
+[node name="ArenaBorder" type="Line2D" parent="."]
+points = PackedVector2Array(48, 48, 4752, 48, 4752, 4752, 48, 4752, 48, 48)
+width = 5.0
+default_color = Color(0.533333, 0.2, 0.513726, 1)
+
+[node name="ArenaBounds" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("6_bounds")
+
+[node name="Pickups" type="Node2D" parent="." groups=["pickups_container"]]
+z_index = 10
+
+[node name="VFX" type="Node2D" parent="." groups=["vfx_container"]]
+z_index = 15
+
+[node name="Projectiles" type="Node2D" parent="." groups=["projectiles_container"]]
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(2400, 2400)
+
+[node name="SpawnSystem" type="Node2D" parent="."]
+script = ExtResource("2_spawn")
+spawn_radius = 520.0
+
+[node name="DifficultySystem" type="Node" parent="."]
+script = ExtResource("4_diff")
+
+[node name="XpSystem" type="Node" parent="."]
+script = ExtResource("3_xp")
+
+[node name="PlayerInput" type="Node" parent="."]
+script = ExtResource("5_input")
+
+[node name="VisionFog" parent="." instance=ExtResource("10_fog")]
+
+[node name="HUD" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="RunHUD" parent="HUD" instance=ExtResource("7_hud")]
